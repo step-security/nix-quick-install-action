@@ -4,13 +4,15 @@
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
     nixpkgs.url = "github:nixos/nixpkgs/master";
-    nix_2_34.url = "github:nixos/nix/2.34.7";
+    nix_2_36.url = "github:nixos/nix/2.36.0";
+    nix_2_35.url = "github:nixos/nix/2.35.6";
+    nix_2_34.url = "github:nixos/nix/2.34.9";
     nix_2_33.url = "github:nixos/nix/2.33.6";
     nix_2_32.url = "github:nixos/nix/2.32.8";
-    nix_2_31.url = "github:nixos/nix/2.31.5";
-    nix_2_30.url = "github:nixos/nix/2.30.5";
+    nix_2_31.url = "github:nixos/nix/2.31.6";
+    nix_2_30.url = "github:nixos/nix/2.30.6";
     nix_2_29.url = "github:nixos/nix/2.29.4";
-    nix_2_28.url = "github:nixos/nix/2.28.7";
+    nix_2_28.url = "github:nixos/nix/2.28.8";
   };
 
   nixConfig = {
@@ -29,7 +31,9 @@
     nix_2_31,
     nix_2_32,
     nix_2_33,
-    nix_2_34
+    nix_2_34,
+    nix_2_35,
+    nix_2_36
   }:
   let allSystems = [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
   in flake-utils.lib.eachSystem allSystems (system:
@@ -66,7 +70,9 @@
       nixVersions = system: lib.listToAttrs (map (nix: lib.nameValuePair
         nix.version nix
       ) (
+        lib.optional (system != "x86_64-darwin") nix_2_36.packages.${system}.nix ++
         [
+          nix_2_35.packages.${system}.nix
           nix_2_34.packages.${system}.nix
           nix_2_33.packages.${system}.nix
           nix_2_32.packages.${system}.nix

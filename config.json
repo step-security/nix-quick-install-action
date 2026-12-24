@@ -5,8 +5,8 @@
   "action_type": "composite",
   "upstream": {
     "repository": "nixbuild/nix-quick-install-action",
-    "synced_tag": "v35",
-    "synced_commit": "9f63be77f412a248c9d9a65a4c82cf066cdf8f0c",
+    "synced_tag": "v36",
+    "synced_commit": "e0ea8f6061c766e5c1d927cea8be769a1c5108a9",
     "archived": false
   }
 }

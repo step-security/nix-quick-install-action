@@ -57,7 +57,7 @@ jobs:
   minimal:
     runs-on: ubuntu-latest
     steps:
-      - uses: step-security/nix-quick-install-action@v35
+      - uses: step-security/nix-quick-install-action@v36
       - run: nix build --version
       - run: nix build ./examples/flakes-simple
       - name: hello
@@ -112,8 +112,8 @@ nix (Nix) 2.26.1
 List all available Nix versions like this:
 
 ```
-$ nix flake show --quiet --all-systems github:step-security/nix-quick-install-action/v35
-github:step-security/nix-quick-install-action/9f63be77f412a248c9d9a65a4c82cf066cdf8f0c?narHash=sha256-LvhUCCXf9rnJnjEEJyKMyh2oza3wPpndF9TVslKtGeU%3D
+$ nix flake show --quiet --all-systems github:nixbuild/nix-quick-install-action/v35
+github:nixbuild/nix-quick-install-action/9f63be77f412a248c9d9a65a4c82cf066cdf8f0c?narHash=sha256-LvhUCCXf9rnJnjEEJyKMyh2oza3wPpndF9TVslKtGeU%3D
 ├───apps
 │   ├───aarch64-darwin
 │   │   └───release: app: no description
