@@ -57,7 +57,7 @@ jobs:
   minimal:
     runs-on: ubuntu-latest
     steps:
-      - uses: step-security/nix-quick-install-action@v35
+      - uses: step-security/nix-quick-install-action@v36
       - run: nix build --version
       - run: nix build ./examples/flakes-simple
       - name: hello

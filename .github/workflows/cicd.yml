@@ -29,6 +29,8 @@ jobs:
           nix_archives_url: https://github.com/nixbuild/nix-quick-install-action/releases/download/v35
           nix_version: 2.34.7
       - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+        # The default Cachix installer uses Nixpkgs 26.11, which dropped Intel macOS.
+        if: matrix.os != 'macos-15-intel'
         with:
           name: nixos-quick-install-action
       - name: Build nix archives
@@ -47,8 +49,8 @@ jobs:
       fail-fast: true
       matrix:
         os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-22.04", "ubuntu-24.04-arm", "macos-15", "macos-15-intel"]') }}
-        nix_version: ${{ github.actor == 'dependabot[bot]' && fromJSON('["2.34.7"]') || fromJSON('["2.3.18", "2.28.7", "2.29.4", "2.30.5", "2.31.5", "2.32.8", "2.33.6", "2.34.7"]') }}
-        exclude: "${{ github.actor != 'dependabot[bot]' && fromJSON('[{\"os\": \"ubuntu-24.04-arm\", \"nix_version\": \"2.3.18\"}]') || fromJSON('[]') }}"
+        nix_version: ${{ github.actor == 'dependabot[bot]' && fromJSON('["2.34.9"]') || fromJSON('["2.3.18", "2.28.8", "2.29.4", "2.30.6", "2.31.6", "2.32.8", "2.33.6", "2.34.9", "2.35.6", "2.36.0"]') }}
+        exclude: "${{ github.actor != 'dependabot[bot]' && fromJSON('[{\"os\": \"ubuntu-24.04-arm\", \"nix_version\": \"2.3.18\"}, {\"os\": \"macos-15-intel\", \"nix_version\": \"2.36.0\"}]') || fromJSON('[]') }}"
     runs-on: ${{ matrix.os }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
