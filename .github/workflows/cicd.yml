@@ -28,7 +28,7 @@ jobs:
         with:
           nix_archives_url: https://github.com/nixbuild/nix-quick-install-action/releases/download/v35
           nix_version: 2.34.7
-      - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+      - uses: cachix/cachix-action@db925c3132f7fabf33e4c53b1da69595cfb2405a # v17
         # The default Cachix installer uses Nixpkgs 26.11, which dropped Intel macOS.
         if: matrix.os != 'macos-15-intel'
         with:
